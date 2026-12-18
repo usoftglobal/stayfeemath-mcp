@@ -1,0 +1,60 @@
+{
+  "name": "stayfeemath-mcp",
+  "version": "1.0.0",
+  "description": "Open-source CLI and MCP server for short-term rental (STR) PMS TCO comparison across 12 US & EU platforms (Hospitable, Lodgify, OwnerRez, Guesty, Hostaway, Smoobu, Uplisting, Beds24, Avantio, Hostfully, iGMS, PriceLabs), Airbnb 15.5%/16% Host-Only Fee breakeven markup, cross-OTA parity pricing, direct booking ROI, and dynamic pricing breakeven. Backed by StayFeeMath.com.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./mcp": "./src/mcp-server.js"
+  },
+  "bin": {
+    "stayfeemath-mcp": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "server.json"
+  ],
+  "mcpName": "io.github.usoftglobal/stayfeemath-mcp",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "stayfeemath",
+    "airbnb-fee-calculator",
+    "short-term-rental",
+    "vacation-rental",
+    "pms-comparison",
+    "hospitable",
+    "ownerrez",
+    "lodgify",
+    "guesty",
+    "pricelabs",
+    "cli"
+  ],
+  "homepage": "https://stayfeemath.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usoftglobal/stayfeemath-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usoftglobal/stayfeemath-mcp/issues"
+  },
+  "author": "StayFeeMath (https://stayfeemath.com)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node bin/cli.js mcp"
+  }
+}

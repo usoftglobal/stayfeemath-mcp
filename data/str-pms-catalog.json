@@ -1,0 +1,765 @@
+{
+  "updatedAt": "2026-12-14",
+  "currencySnapshotNote": "ECB reference FX hydrated via ERP with static fallback (1 EUR = $1.08, 1 GBP = $1.27).",
+  "otaRules": {
+    "airbnbHostOnlyPct": 0.155,
+    "airbnbLegacyHostPct": 0.03,
+    "airbnbLegacyGuestPct": 0.142,
+    "airbnbBreakevenMarkupMultiplier": 1.1479289941,
+    "airbnbUnadjustedNetDropPct": -0.1288659794,
+    "vrboCommissionPct": 0.12,
+    "vrboLegacyAnnualSubUsd": 699,
+    "bookingComCommissionPct": 0.15,
+    "bookingComPaymentFeePct": 0.015,
+    "stripeCardPct": 0.029,
+    "stripeCardFixedUsd": 0.3,
+    "effectiveRolloutNote": "Airbnb mandatory 15.5% Host-Only Fee rolled out Oct 27, 2025 for US/CA PMS-connected listings and expanded globally across EEA in 2026 (16% in Brazil/Mexico)."
+  },
+  "vatRules": {
+    "US": {
+      "region": "US",
+      "label": "United States",
+      "flag": "us",
+      "vatRate": 0,
+      "euReverseChargeEligible": false,
+      "note": "SaaS sales tax varies by state; shown pre-tax."
+    },
+    "DE": {
+      "region": "DE",
+      "label": "Germany (19% MwSt)",
+      "flag": "de",
+      "vatRate": 0.19,
+      "euReverseChargeEligible": true,
+      "note": "Cross-border EU B2B SaaS uses 0% Reverse Charge with a valid USt-IdNr.; German domestic vendors (Smoobu Berlin) charge 19% recoverable input VAT."
+    },
+    "FR": {
+      "region": "FR",
+      "label": "France (20% TVA)",
+      "flag": "fr",
+      "vatRate": 0.2,
+      "euReverseChargeEligible": true,
+      "note": "Valid French TVA intracommunautaire enables 0% Reverse Charge (autoliquidation) on cross-border EU B2B SaaS."
+    },
+    "ES": {
+      "region": "ES",
+      "label": "Spain (21% IVA)",
+      "flag": "es",
+      "vatRate": 0.21,
+      "euReverseChargeEligible": true,
+      "note": "Valid Spanish ROI/NIF-IVA enables 0% Reverse Charge on cross-border EU SaaS; domestic Spanish vendors (Lodgify Barcelona, Avantio Valencia) charge 21% deductible IVA."
+    },
+    "UK": {
+      "region": "UK",
+      "label": "United Kingdom (20% VAT)",
+      "flag": "gb",
+      "vatRate": 0.2,
+      "euReverseChargeEligible": true,
+      "note": "UK VAT-registered businesses apply reverse charge on overseas SaaS; domestic UK vendors (Uplisting) add 20% reclaimable VAT."
+    },
+    "CA": {
+      "region": "CA",
+      "label": "Canada (GST/HST)",
+      "flag": "ca",
+      "vatRate": 0,
+      "euReverseChargeEligible": false,
+      "note": "Federal GST (5%) or provincial HST shown pre-tax; registrants claim Input Tax Credits."
+    },
+    "AU": {
+      "region": "AU",
+      "label": "Australia (10% GST)",
+      "flag": "au",
+      "vatRate": 0,
+      "euReverseChargeEligible": false,
+      "note": "ABN-registered hosts generally receive B2B GST exemption on overseas SaaS."
+    }
+  },
+  "vendors": [
+    {
+      "slug": "hospitable",
+      "vendorKey": "hospitable",
+      "name": "Hospitable",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published + Direct % Fee",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "UK",
+        "AU",
+        "CA",
+        "EU"
+      ],
+      "officialUrl": "https://hospitable.com",
+      "pricingUrl": "https://hospitable.com/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": true,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "$0 Essentials / $25.52+ Host / $51.92+ Pro (annual)",
+      "hiddenFeeRiskLabel": "Direct Basic 1% + Stripe; Direct Premium 7% Host-Only; 1.5% cleaner auto-payout",
+      "promoDefaultText": "25% Off First 3 Mo",
+      "tagline": "Automated STR messaging & PMS with built-in dynamic pricing and 1% or 7% Direct tiers.",
+      "summary": "Hospitable includes built-in dynamic pricing on Host, Pro, and Mogul plans (saving ~$15/unit/mo vs PriceLabs), making it one of the lowest Year-1 stacks for 1–10 listings. Watch the Direct booking fee split: Direct Basic charges 1% plus your own Stripe fees, while Direct Premium charges 7% Host-Only (covering processing, taxes, and $5M damage protection).",
+      "bestFit": [
+        "1–15 listing hosts who want built-in dynamic pricing and automated guest messaging without stacking 3 separate tools.",
+        "Hosts starting on Direct Basic (1% + Stripe) or testing the $0 Essentials tier before scaling."
+      ],
+      "skipIf": [
+        "You run 25%+ direct bookings on high ADR properties where 1%–7% Direct fees exceed a flat 0% commission PMS like OwnerRez.",
+        "You need deep multi-owner trust accounting beyond Mogul's standard owner statements."
+      ],
+      "hiddenFeeTraps": [
+        "Direct booking sites require Pro ($59/mo monthly, $51.92/mo annual for 2 units) or Mogul — not available on Host.",
+        "Direct Basic adds a 1% host fee on top of Stripe (~2.9% + $0.30); Direct Premium charges 7% Host-Only (or 4% guest + 3% host).",
+        "Automated cleaner payouts via Hospitable incur a 1.5% transfer fee.",
+        "Connecting Airbnb via API triggers Airbnb's mandatory 15.5% Host-Only Fee."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "annualFactor": 0.88,
+        "hostBaseUsd": 29,
+        "hostExtraUnitUsd": 10,
+        "proBaseUsd": 59,
+        "proExtraUnitUsd": 15,
+        "mogulBaseUsd": 99,
+        "mogulExtraUnitUsd": 30,
+        "directBasicPct": 0.01,
+        "directPremiumPct": 0.07
+      }
+    },
+    {
+      "slug": "lodgify",
+      "vendorKey": "lodgify",
+      "name": "Lodgify",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published + 1% Payment Fee",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "ES",
+      "nativeCurrency": "USD",
+      "euNative": true,
+      "markets": [
+        "US",
+        "UK",
+        "EU",
+        "DE",
+        "FR",
+        "ES"
+      ],
+      "officialUrl": "https://www.lodgify.com",
+      "pricingUrl": "https://www.lodgify.com/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "$14 Basic (1 unit) / $26 Starter (2 units) / $47+ Pro (annual)",
+      "hiddenFeeRiskLabel": "0% booking fee in 2026, but 1% payment transaction fee + 2-unit Starter cap",
+      "promoDefaultText": null,
+      "tagline": "All-in-one STR PMS & direct-booking website builder headquartered in Barcelona with native USD/EUR/GBP billing.",
+      "summary": "In 2026 Lodgify removed the legacy 1.9% Starter booking fee (now 0% booking commission across plans), but online payments processed through Stripe, PayPal, or Lodgify Payments still incur a 1% platform transaction fee on top of gateway rates. Basic is capped at 1 listing and Starter at 2 listings, forcing 3+ listing hosts onto Professional or Ultimate.",
+      "bestFit": [
+        "1–15 listing US and European (DE/FR/ES/UK) hosts who want a turnkey SEO-ready direct-booking website out of the box.",
+        "Hosts needing native EUR/GBP/USD billing and localized European support."
+      ],
+      "skipIf": [
+        "You have 3+ listings and expected the $26/mo Starter tier — Starter caps strictly at 2 properties.",
+        "You process heavy direct volume and refuse any 1% payment surcharge above Stripe."
+      ],
+      "hiddenFeeTraps": [
+        "1% platform transaction fee applies on online direct payments even though the legacy 1.9% Starter booking commission is gone.",
+        "Strict unit cliffs: Basic hard-caps at 1 listing (no website), Starter hard-caps at 2 listings.",
+        "Owner statements and task management require upgrading to Ultimate ($68+/mo annual).",
+        "No free built-in dynamic pricing — stacking PriceLabs adds $19.99 first unit + $14.99/unit."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "basicAnnualUsd": 14,
+        "basicMonthlyUsd": 18,
+        "starterBaseUsd": 33,
+        "starterExtraUnitUsd": 15,
+        "starterAnnualFactor": 0.79,
+        "proBaseUsd": 58,
+        "proExtraUnitUsd": 14,
+        "proAnnualFactor": 0.81,
+        "ultimateBaseUsd": 85,
+        "ultimateExtraUnitUsd": 20,
+        "ultimateAnnualFactor": 0.8,
+        "directPaymentFeePct": 0.01
+      }
+    },
+    {
+      "slug": "ownerrez",
+      "vendorKey": "ownerrez",
+      "name": "OwnerRez",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published Modular Add-Ons",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "CA",
+        "UK"
+      ],
+      "officialUrl": "https://www.ownerrez.com",
+      "pricingUrl": "https://www.ownerrez.com/pricing",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "$40/mo (1 unit) · $88/mo (5 units) · $127/mo (10 units) · 0% fee",
+      "hiddenFeeRiskLabel": "Modular add-ons (Website + SMS + QuickBooks + PM + PriceLabs) multiply base 2.7×",
+      "promoDefaultText": null,
+      "tagline": "Zero-commission, zero-setup modular STR PMS engineered for direct-booking power users and scaling PMs.",
+      "summary": "OwnerRez charges 0% booking commission and $0 onboarding, with a steeply discounted per-unit sliding scale ($226/mo base for 25 units). However, its sticker base excludes essential modules: Hosted Website, SMS ($15/mo), QuickBooks Sync, Property Management statements, and third-party dynamic pricing (PriceLabs) can push a 5-unit stack from $88/mo to $240.95/mo (2.74×).",
+      "bestFit": [
+        "5–100+ unit North American hosts and property managers with high direct-booking volume who want 0% PMS commission.",
+        "Operators needing deep QuickBooks sync, owner trust accounting, and direct Stripe/Authorize.net control."
+      ],
+      "skipIf": [
+        "You manage 1–3 listings and want an all-in-one visual interface without configuring modular add-ons.",
+        "You operate primarily in DE/FR/ES and need localized EU UI and EUR invoicing."
+      ],
+      "hiddenFeeTraps": [
+        "Hosted Website costs $15 first unit + $5 (unit 2) + $3/unit (3–9) + $2/unit (10–19) + $1/unit (20+).",
+        "SMS Messaging adds $15/mo per phone number (500 outbound texts included, $0.015/extra).",
+        "QuickBooks Sync ($10+ sliding) and Property Management owner statements ($10+ sliding) are billed separately.",
+        "Damage Protection (RentalGuardian) bills $13–$69 per booking; no built-in dynamic pricing (requires PriceLabs)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "baseMultiplier": 1,
+        "smsMonthlyUsd": 15
+      }
+    },
+    {
+      "slug": "guesty",
+      "vendorKey": "guesty",
+      "name": "Guesty",
+      "category": "pms",
+      "transparency": "BC",
+      "transparencyLabel": "Lite Published / Pro Quote",
+      "isEstimatedQuote": true,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "UK",
+        "AU",
+        "CA",
+        "EU"
+      ],
+      "officialUrl": "https://www.guesty.com",
+      "pricingUrl": "https://www.guesty.com/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "Lite $20/unit (1–3) · Pro Est. $40–$72/unit (4+)",
+      "hiddenFeeRiskLabel": "4th-listing Lite→Pro cliff (3.8×–5.2× jump) + $300–$1,500 onboarding + 13-mo lock-in",
+      "promoDefaultText": null,
+      "tagline": "Enterprise-grade STR PMS with transparent Lite pricing (1–3 units) and custom-quoted Pro (4+ units).",
+      "summary": "Guesty Lite is transparently priced for 1–3 listings ($20/unit/mo annual, $29 monthly, or $9/unit + 1% LiteOptimizer). Adding a 4th listing triggers a mandatory jump to Guesty Pro — an opaque sales-quoted tier typically landing between $40–$72/unit/mo (benchmark $50/unit) plus $300–$1,500+ onboarding (benchmark $900) and common 13-month contract lock-ins.",
+      "bestFit": [
+        "1–3 listing hosts wanting Guesty Lite's polished workflow at $20/unit/mo annual.",
+        "20–200+ listing hospitality teams that actually use Guesty's trust accounting, revenue management, and 24/7 enterprise support."
+      ],
+      "skipIf": [
+        "You have 4–12 listings — the 4th-listing cliff pushes Year-1 effective monthly cost to ~$405/mo (vs $109–$241 elsewhere).",
+        "You refuse opaque sales quotes, mandatory onboarding fees, or 13-month contract commitments."
+      ],
+      "hiddenFeeTraps": [
+        "4th-listing cliff: 3 units on Lite annual cost $60/mo, while 4 units on Pro jump to ~$275–$365/mo effective Year 1.",
+        "Pro onboarding fees commonly run $300–$1,500+ (modeled at $900 midpoint) with annual/13-month lock-ins.",
+        "Advanced direct-booking website add-on adds $49/mo + 0.5% booking fee; GuestyPay processes at ~2.9% + $0.30.",
+        "PriceLabs or Guesty PriceOptimizer adds incremental per-unit fees."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "liteAnnualUnitUsd": 20,
+        "liteMonthlyUnitUsd": 29,
+        "proMidUsd": 50,
+        "proLowUsd": 40,
+        "proHighUsd": 72,
+        "pro20PlusMidUsd": 45,
+        "pro20PlusLowUsd": 35,
+        "pro20PlusHighUsd": 60,
+        "onboardingUsd": 900,
+        "onboarding20PlusUsd": 1200
+      }
+    },
+    {
+      "slug": "hostaway",
+      "vendorKey": "hostaway",
+      "name": "Hostaway",
+      "category": "pms",
+      "transparency": "C",
+      "transparencyLabel": "Estimated Quote Range",
+      "isEstimatedQuote": true,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "UK",
+        "CA",
+        "AU",
+        "EU"
+      ],
+      "officialUrl": "https://www.hostaway.com",
+      "pricingUrl": "https://www.hostaway.com/pricing/",
+      "minUnits": 2,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "Est. $25–$50/unit (2–14) · $20–$35 (15–49) + $500 setup",
+      "hiddenFeeRiskLabel": "Sales-only quote + mandatory $500 onboarding + annual lock-in",
+      "promoDefaultText": null,
+      "tagline": "API-first all-in-one STR PMS for growing property managers with 2–200+ listings.",
+      "summary": "Hostaway requires a sales demo for exact pricing and waitlists single-listing hosts. Market-audited 2026 quotes average ~$35/unit/mo for 2–14 units ($25–$50 range), dropping to ~$25/unit for 15–49 units and ~$20/unit for 50+. Budget for a standard $500 one-time onboarding fee ($300–$1,000 by migration scope) and standard Stripe processing on direct bookings.",
+      "bestFit": [
+        "10–100+ unit property managers needing reliable Airbnb/Vrbo/Booking.com API sync and 200+ marketplace integrations.",
+        "Teams graduating from Hospitable or Lodgify who want lower Year-1 setup cost than Guesty Pro."
+      ],
+      "skipIf": [
+        "You manage 1 listing (waitlisted) or 2–4 listings where the $500 onboarding fee amortizes heavily over Year 1.",
+        "You require published self-serve rate cards without sales calls."
+      ],
+      "hiddenFeeTraps": [
+        "Mandatory onboarding fee (standard $500, up to $1,000 for complex migrations) adds $41.67/mo amortized in Year 1.",
+        "Annual or semi-annual lock-in required for lower per-unit tiers; month-to-month carries steep premiums.",
+        "Hostaway Dynamic Pricing is an extra per-unit add-on (or connect PriceLabs).",
+        "No 0% built-in card processing — direct bookings use Stripe or Authorize.net standard rates."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "tierBaseMidUsd": 35,
+        "tier15PlusMidUsd": 25,
+        "tier50PlusMidUsd": 20,
+        "onboardingUsd": 500
+      }
+    },
+    {
+      "slug": "smoobu",
+      "vendorKey": "smoobu",
+      "name": "Smoobu",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published EUR + Flex 0.9% Trap",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "DE",
+      "nativeCurrency": "EUR",
+      "euNative": true,
+      "markets": [
+        "DE",
+        "FR",
+        "ES",
+        "EU",
+        "UK",
+        "US"
+      ],
+      "officialUrl": "https://www.smoobu.com",
+      "pricingUrl": "https://www.smoobu.com/en/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": false,
+      "headlinePriceLabel": "€29 Flex (+0.9%) / €35 Prepaid (0% fee, -10% annual)",
+      "hiddenFeeRiskLabel": "Flex 0.9% booking fee costs ~3× Prepaid above €667/mo GBV; DP add-on €12.99/unit",
+      "promoDefaultText": "10% Off Year 1",
+      "tagline": "Berlin-based European vacation rental PMS with transparent EUR billing and 0% Prepaid commission.",
+      "summary": "Smoobu is a flagship choice for DACH, French, and Spanish hosts, priced natively in EUR. Its headline trap is Professional Flex (€29 base + €12/extra unit + 0.9% on ALL bookings): for 5 listings at €16k/mo GBV, that 0.9% adds €144/mo, making Flex nearly 3× more expensive than Professional Prepaid Annual (0% booking fee). Break-even between Flex and Prepaid is just €667/mo total GBV.",
+      "bestFit": [
+        "1–20 listing German, Austrian, Swiss, French, and Spanish hosts wanting native EUR pricing and localized support.",
+        "Hosts who pick Professional Prepaid (annual 10% or 2-year 20% discount) to lock in 0% booking commission."
+      ],
+      "skipIf": [
+        "You accidentally select Professional Flex on active properties — 0.9% on gross bookings destroys margins.",
+        "You need multi-owner trust accounting or heavy US-centric QuickBooks workflows."
+      ],
+      "hiddenFeeTraps": [
+        "Professional Flex charges 0.9% on gross booking volume — on 5 listings ($17,500/mo GBV), that is $157.50/mo extra.",
+        "Smoobu Dynamic Pricing is a paid add-on at €12.99/listing/month.",
+        "Additional team write-access seats cost €15/user/month (Teams Pro+ starts at €55/mo with 2 seats).",
+        "German domestic hosts pay 19% recoverable MwSt (cross-border EU VAT IDs use 0% Reverse Charge)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "flexBaseEur": 29,
+        "prepaidBaseEur": 35,
+        "extraUnitEur": 12,
+        "annualFactor": 0.9,
+        "flexCommissionPct": 0.009,
+        "dpPerUnitEur": 12.99
+      }
+    },
+    {
+      "slug": "uplisting",
+      "vendorKey": "uplisting",
+      "name": "Uplisting",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published GBP + Floor Minimums",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "UK",
+      "nativeCurrency": "GBP",
+      "euNative": true,
+      "markets": [
+        "UK",
+        "US",
+        "EU",
+        "AU"
+      ],
+      "officialUrl": "https://www.uplisting.io",
+      "pricingUrl": "https://www.uplisting.io/pricing",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "£40–£72 Independent (1–4) · £16/unit Operator (£90 min)",
+      "hiddenFeeRiskLabel": "£90 Operator / £208 Manager monthly floors; PAYG 3%/1.5% overtakes flat plans fast",
+      "promoDefaultText": null,
+      "tagline": "Reliability-focused STR automation PMS priced in GBP with 0% booking fees on subscription tiers.",
+      "summary": "Uplisting offers clean 0%-commission subscription plans priced in GBP (Independent £40–£72/mo for 1–4 units, Operator £16/unit with a £90 monthly minimum, Manager £13/unit with a £208 minimum) alongside a Pay-As-You-Go option (3% for 1–4 units, 1.5% for 5–10 units). Watch the monthly minimum floors: 5 units on Operator compute to £80 but bill at the £90 floor.",
+      "bestFit": [
+        "UK, European, and North American hosts managing 6–40 listings who value rock-solid Airbnb/Vrbo sync and 0% subscription fees.",
+        "Very low-occupancy seasonal hosts testing Pay-As-You-Go below $3,800/mo GBV."
+      ],
+      "skipIf": [
+        "You have exactly 5 units and dislike paying the £90 monthly minimum floor (effectively £18/unit).",
+        "You need native German/French/Spanish UI localization."
+      ],
+      "hiddenFeeTraps": [
+        "Operator enforces a £90/mo floor (hits 5-unit hosts); Manager enforces a £208/mo floor.",
+        "Pay-As-You-Go (3% on 1–4 units, 1.5% on 5–10 units) becomes pricier than flat subscriptions above ~$3,800–$7,600/mo GBV.",
+        "Dynamic pricing requires connecting PriceLabs or Wheelhouse ($14.99–$19.99/unit)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "indep1Gbp": 40,
+        "indep2Gbp": 52,
+        "indep3Gbp": 62,
+        "indep4Gbp": 72,
+        "operatorUnitGbp": 16,
+        "operatorMinGbp": 90,
+        "managerUnitGbp": 13,
+        "managerMinGbp": 208
+      }
+    },
+    {
+      "slug": "beds24",
+      "vendorKey": "beds24",
+      "name": "Beds24",
+      "category": "pms",
+      "transparency": "A",
+      "transparencyLabel": "Full Modular EUR Rate Card",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": true,
+      "hqCountry": "DE",
+      "nativeCurrency": "EUR",
+      "euNative": true,
+      "markets": [
+        "DE",
+        "FR",
+        "ES",
+        "EU",
+        "UK",
+        "US"
+      ],
+      "officialUrl": "https://beds24.com",
+      "pricingUrl": "https://beds24.com/pricing.html",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": false,
+      "headlinePriceLabel": "€14.90 base + €3/unit + €0.60/OTA connection (0% fee)",
+      "hiddenFeeRiskLabel": "Lowest EUR cash bill (€38.15 for 5 units × 3 OTAs), but DIY UI & paid extras",
+      "promoDefaultText": null,
+      "tagline": "Ultra-low-cost, power-user European PMS and channel manager with 0% commission.",
+      "summary": "Beds24 is the benchmark neutral low-cost anchor in Europe: €14.90/mo account base (includes PMS and 0% direct booking engine) + €3.00/listing + ~€0.60 per OTA channel connection. Five listings connected to 3 OTAs cost just €38.15/mo (~$41.20) before optional dynamic pricing. The trade-off is a dated, self-service technical interface with zero hand-holding.",
+      "bestFit": [
+        "Cost-conscious European and international hosts comfortable with technical configuration who want the lowest software TCO.",
+        "Boutique guesthouses and 10–100+ unit operators connecting Booking.com, Airbnb, and Vrbo on a tight margin."
+      ],
+      "skipIf": [
+        "You want a modern drag-and-drop website builder or guided onboarding.",
+        "You need built-in dynamic pricing or automated multi-owner trust statements out of the box."
+      ],
+      "hiddenFeeTraps": [
+        "OTA channel connections bill individually (~€0.55–€0.65 per room × channel/month).",
+        "Additional user logins (€2/mo), SMS (€0.10/msg), and white-label subdomain (€19/mo) add up if needed.",
+        "EU hosts without a VAT ID (and German domestic entities) pay local VAT (19%–21%)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "baseEur": 14.9,
+        "perRoomEur": 3,
+        "perOtaChannelEur": 0.55
+      }
+    },
+    {
+      "slug": "avantio",
+      "vendorKey": "avantio",
+      "name": "Avantio",
+      "category": "pms",
+      "transparency": "C",
+      "transparencyLabel": "Agency Floor Quote (€295/mo)",
+      "isEstimatedQuote": true,
+      "isAffiliateNeutral": true,
+      "hqCountry": "ES",
+      "nativeCurrency": "EUR",
+      "euNative": true,
+      "markets": [
+        "ES",
+        "FR",
+        "EU",
+        "US"
+      ],
+      "officialUrl": "https://www.avantio.com",
+      "pricingUrl": "https://www.avantio.com/pricing/",
+      "minUnits": 15,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "Est. €14–€15/unit · Hard €295/mo agency floor",
+      "hiddenFeeRiskLabel": "€295/mo minimum makes <15 listings uneconomical (€59/unit at 5 listings)",
+      "promoDefaultText": null,
+      "tagline": "Valencia-based European vacation rental agency VRMS built for 20+ property portfolios.",
+      "summary": "Avantio is built specifically for established European and Mediterranean vacation rental agencies managing 20–500+ properties, with strong Spanish/French/Italian fiscal compliance and 0% booking commission. Its hard €295/mo monthly minimum (~$318.60) makes it uneconomical for small hosts (5 listings average €59/unit before custom setup and website fees).",
+      "bestFit": [
+        "20–200+ listing European agencies (especially Spain, France, Italy, Portugal) needing regional tourist-tax & police reporting.",
+        "Agencies wanting custom SEO direct-booking portals with 0% ongoing OTA/PMS commission."
+      ],
+      "skipIf": [
+        "You manage fewer than 15 listings — the €295/mo minimum floor makes Lodgify, Smoobu, or Beds24 2×–7× cheaper.",
+        "You want transparent self-serve signup with zero custom onboarding."
+      ],
+      "hiddenFeeTraps": [
+        "Hard €295/mo ($295–$300) monthly minimum regardless of how few units you operate.",
+        "Custom website build and onboarding implementation fees are quoted separately by sales.",
+        "Dynamic pricing requires third-party integration (PriceLabs or Beyond)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "agencyFloorEur": 295,
+        "perUnitEur": 14.5
+      }
+    },
+    {
+      "slug": "hostfully",
+      "vendorKey": "hostfully",
+      "name": "Hostfully",
+      "category": "pms",
+      "transparency": "B",
+      "transparencyLabel": "Published + Growth 1.85% Stack",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "CA",
+        "UK",
+        "EU"
+      ],
+      "officialUrl": "https://www.hostfully.com",
+      "pricingUrl": "https://www.hostfully.com/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "~$15–$25/unit Growth · ~$25/unit Pro",
+      "hiddenFeeRiskLabel": "Growth adds 1% gateway + 0.85% direct fee (1.85% total) + guided onboarding",
+      "promoDefaultText": null,
+      "tagline": "Mid-market STR PMS paired with best-in-class digital guest guidebooks.",
+      "summary": "Hostfully combines a full-featured PMS with its popular Digital Guidebooks. The key hidden-fee trap sits on the Growth tier: it stacks a 1% payment gateway fee plus a 0.85% direct booking fee (1.85% combined). Once monthly direct booking volume exceeds ~$2,700, upgrading to the Pro tier pays for itself immediately.",
+      "bestFit": [
+        "5–50 unit North American property managers who want digital guidebooks tightly bundled with their PMS.",
+        "Operators on the Pro tier who eliminate Growth's 1.85% direct fee stack."
+      ],
+      "skipIf": [
+        "You pick Growth while processing $3,000+/mo in direct bookings (1.85% fee stack eats savings).",
+        "You want completely self-serve zero-onboarding activation."
+      ],
+      "hiddenFeeTraps": [
+        "Growth tier combines a 1% payment gateway fee + 0.85% direct booking fee = 1.85% surcharge.",
+        "Guided onboarding is required on standard plans (not purely instant self-serve).",
+        "Dynamic pricing requires third-party PriceLabs/Wheelhouse add-on."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "proMinUsd": 125,
+        "proUnitUsd": 25,
+        "growthMinUsd": 100,
+        "growthUnitUsd": 18,
+        "growthDirectFeePct": 0.0185
+      }
+    },
+    {
+      "slug": "igms",
+      "vendorKey": "igms",
+      "name": "iGMS",
+      "category": "pms",
+      "transparency": "A",
+      "transparencyLabel": "Published Flex/Pro Tiers",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "CA",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "CA",
+        "EU",
+        "AU"
+      ],
+      "officialUrl": "https://www.igms.com",
+      "pricingUrl": "https://www.igms.com/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": false,
+      "hasDirectBookingSite": true,
+      "hasOwnerStatements": true,
+      "headlinePriceLabel": "Flex $1/booked night ($20 min) · Pro $38/mo (1) / $11–$15 multi",
+      "hiddenFeeRiskLabel": "Flex loses advantage above 60% occupancy (>18 booked nights/unit/mo)",
+      "promoDefaultText": null,
+      "tagline": "Flexible per-booked-night and active-listing STR PMS suited for seasonal portfolios.",
+      "summary": "iGMS only bills properties that have confirmed reservations in a given month, and offers a Flex plan at $1 per booked night ($20/unit/mo minimum, 0% commission). For seasonal cabins under 40% occupancy, Flex keeps off-season bills minimal; above 60% occupancy (>18 nights/mo), switching to annual Pro ($11–$15/unit for multi-unit portfolios) is strictly cheaper.",
+      "bestFit": [
+        "Seasonal ski, lake, or beach hosts with <40% off-season occupancy who benefit from active-listing billing.",
+        "Multi-unit hosts on annual Pro seeking low $11–$15/unit fixed costs."
+      ],
+      "skipIf": [
+        "You run year-round urban listings above 70% occupancy on the Flex per-night plan.",
+        "You want built-in dynamic pricing without stacking PriceLabs."
+      ],
+      "hiddenFeeTraps": [
+        "Flex ($1/booked night) still enforces a $20/unit monthly floor on active properties.",
+        "Single-unit monthly Pro ($69.60/mo) is steep compared to annual billing ($38/mo).",
+        "Owner statements and financial reporting require upgrading to Pro+ ($75.90/mo single-unit base)."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "flexMinUnitUsd": 20,
+        "pro1AnnualUsd": 38,
+        "pro1MonthlyUsd": 69.6,
+        "proAnnualUnitUsd": 14,
+        "proMonthlyUnitUsd": 20,
+        "proPlus1Usd": 75.9,
+        "proPlusUnitUsd": 18
+      }
+    },
+    {
+      "slug": "pricelabs",
+      "vendorKey": "pricelabs",
+      "name": "PriceLabs",
+      "category": "dynamic_pricing",
+      "transparency": "A",
+      "transparencyLabel": "Published Flat Tier or 1% Rev",
+      "isEstimatedQuote": false,
+      "isAffiliateNeutral": false,
+      "hqCountry": "US",
+      "nativeCurrency": "USD",
+      "euNative": false,
+      "markets": [
+        "US",
+        "UK",
+        "CA",
+        "AU",
+        "EU"
+      ],
+      "officialUrl": "https://hello.pricelabs.co",
+      "pricingUrl": "https://hello.pricelabs.co/pricing/",
+      "minUnits": 1,
+      "maxUnits": null,
+      "builtInDynamicPricing": true,
+      "hasDirectBookingSite": false,
+      "hasOwnerStatements": false,
+      "headlinePriceLabel": "$19.99 (1) · +$14.99 (2–5) · +$12.99 (6–15) · or 1% rev",
+      "hiddenFeeRiskLabel": "Flat beats 1% above $1,599/unit/mo; add-ons (+$1/unit each) & Market Dashboards ($9.99+)",
+      "promoDefaultText": "30-Day Free Trial",
+      "tagline": "Industry-standard STR dynamic pricing engine billed globally in USD via flat tiers or 1% revenue share.",
+      "summary": "PriceLabs integrates with nearly every PMS on the market (OwnerRez, Lodgify, Beds24, Guesty, Hostaway, Uplisting). Its flat tier ($19.99 first unit, $14.99 units 2–5, $12.99 units 6–15, $8.99 units 16–25) beats the 1% revenue-share plan as soon as average monthly revenue exceeds $1,599/unit ($7,995 total for 5 units). Watch $1/unit/mo add-ons for duplicate listing mapping and API access.",
+      "bestFit": [
+        "Any host using OwnerRez, Lodgify, Beds24, Uplisting, or Hostaway who wants granular seasonality & minimum-stay rules.",
+        "Portfolios averaging >$1,600/unit/mo revenue where flat pricing crushes 1% revenue share."
+      ],
+      "skipIf": [
+        "You already use Hospitable Host/Pro/Mogul and its built-in dynamic pricing meets your market complexity.",
+        "Your listings earn under $1,200/mo each — use the 1% revenue-share option instead of flat tiers."
+      ],
+      "hiddenFeeTraps": [
+        "Cross-platform duplicate listing mapping adds +$1/listing/month.",
+        "Optional add-ons (far-out surge protection, last-minute customization, API) each add +$1/listing/month.",
+        "Market Dashboards cost an additional $9.99+/month separately from Dynamic Pricing.",
+        "AirDNA Adapt comparison: AirDNA Market Research runs $34/mo annual ($125/mo monthly) and Adapt dynamic pricing costs $20/unit/mo."
+      ],
+      "verifiedAt": "2026-12-14",
+      "pricingParams": {
+        "revSharePct": 0.01
+      }
+    }
+  ],
+  "ecosystemPartners": [
+    {
+      "vendorKey": "airdna",
+      "name": "AirDNA",
+      "icon": "airdna",
+      "category": "dynamic_pricing",
+      "headlinePrice": "$34/mo annual ($125 monthly) · Adapt $20/unit",
+      "summary": "Short-term rental market research and Adapt dynamic pricing benchmark for comp-set ADR and occupancy forecasting.",
+      "officialUrl": "https://www.airdna.co/pricing"
+    },
+    {
+      "vendorKey": "quickbooks-online",
+      "name": "QuickBooks Online",
+      "icon": "quickbooks",
+      "category": "accounting",
+      "headlinePrice": "$35+/mo (syncs directly with OwnerRez & Guesty)",
+      "summary": "Automated STR bookkeeping, owner trust reconciliation, and Schedule E tax-ready expense categorization.",
+      "officialUrl": "https://quickbooks.intuit.com/pricing/"
+    },
+    {
+      "vendorKey": "baselane",
+      "name": "Baselane",
+      "icon": "baselane",
+      "category": "banking",
+      "headlinePrice": "$0/mo banking · automated payout & property sub-accounts",
+      "summary": "Dedicated host banking with per-property virtual accounts, automated rent/payout routing, and tax-ready cashflow tracking.",
+      "officialUrl": "https://www.baselane.com"
+    },
+    {
+      "vendorKey": "proper-insurance",
+      "name": "Proper Insurance",
+      "icon": "proper",
+      "category": "insurance",
+      "headlinePrice": "Custom STR commercial policy (replaces homeowners gap)",
+      "summary": "Specialized short-term rental commercial liability & property coverage designed to close Airbnb AirCover and homeowner policy gaps.",
+      "officialUrl": "https://www.proper.insure"
+    }
+  ]
+}

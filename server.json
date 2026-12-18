@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.usoftglobal/stayfeemath-mcp",
+  "title": "StayFeeMath Short-Term Rental PMS TCO & Airbnb 15.5% Host Fee MCP",
+  "description": "Compare 12-month STR PMS TCO across 12 US & EU platforms (Hospitable, Lodgify, OwnerRez, Guesty, Hostaway, Smoobu, Uplisting, Beds24, Avantio, Hostfully, iGMS, PriceLabs) with VAT reverse charge, Airbnb 15.5%/16% host-only fee breakeven markup, cross-OTA parity pricing, and direct booking ROI.",
+  "version": "1.0.0",
+  "websiteUrl": "https://stayfeemath.com",
+  "repository": {
+    "url": "https://github.com/usoftglobal/stayfeemath-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "stayfeemath-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
