@@ -1,5 +1,7 @@
 # stayfeemath-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-usoftglobal-stayfeemath-mcp-caa5be0a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-usoftglobal-stayfeemath-mcp-caa5be0a)
+
 Open-source, zero-dependency **CLI & Model Context Protocol (MCP) server** for comparing 12-month Total Cost of Ownership (TCO) across **12 audited US & European Short-Term Rental (STR) PMS & Dynamic Pricing platforms**, calculating exact **Airbnb 15.5% / 16% Host-Only Fee** breakeven markups (`+14.79%` / `+15.48%`), cross-OTA parity pricing, direct booking ROI, and dynamic pricing breakeven.
 
 Powered by the multi-currency, VAT-aware rate cards from **[StayFeeMath.com](https://stayfeemath.com/)**.
